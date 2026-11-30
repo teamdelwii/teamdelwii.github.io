@@ -141,17 +141,28 @@ export function Hero() {
 
           <p className="hr-tag rv mt-8 font-display text-[9px] font-medium tracking-[0.34em] text-white/60 sm:text-[10px] md:text-[11px] md:tracking-[0.5em]">{brand.tagline.toUpperCase()}</p>
 
-          <div className="mt-14 flex flex-col items-center gap-6 sm:flex-row sm:gap-10">
-            <button type="button" onClick={openEnquiry} className="hr-cta rv group relative font-display text-[11px] font-semibold tracking-[0.32em] text-white">
-              GET A QUOTE
-              <span className="absolute -bottom-2 left-0 h-px w-full origin-left bg-gold transition-transform duration-500 group-hover:scale-x-50" />
+          <div className="mt-12 flex flex-col items-center gap-3.5 sm:flex-row sm:gap-4">
+            <button
+              type="button"
+              onClick={openEnquiry}
+              className="hr-cta rv group relative inline-flex h-[52px] min-w-[210px] items-center justify-center gap-3 overflow-hidden rounded-full bg-gold px-8 font-display text-[11px] font-bold tracking-[0.26em] text-black shadow-[0_8px_30px_rgba(214,173,61,.28)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(214,173,61,.45)] active:translate-y-0"
+            >
+              <span className="relative z-10">GET A QUOTE</span>
+              <span className="relative z-10 transition-transform duration-300 group-hover:translate-x-1" aria-hidden>
+                →
+              </span>
+              {/* soft shine on hover */}
+              <span className="absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/45 to-transparent transition-transform duration-700 group-hover:translate-x-[320%]" aria-hidden />
             </button>
             <button
               type="button"
               onClick={() => scrollToEl('#process')}
-              className="hr-cta rv font-display text-[11px] font-semibold tracking-[0.32em] text-white/55 transition-colors hover:text-white"
+              className="hr-cta rv group inline-flex h-[52px] min-w-[210px] items-center justify-center gap-3 rounded-full border border-white/25 bg-white/[0.04] px-8 font-display text-[11px] font-bold tracking-[0.26em] text-white backdrop-blur-md transition-colors duration-300 hover:border-gold hover:bg-white/[0.08]"
             >
-              HOW IT WORKS ↓
+              HOW IT WORKS
+              <span className="transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden>
+                ↓
+              </span>
             </button>
           </div>
         </div>
