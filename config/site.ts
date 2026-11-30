@@ -116,7 +116,6 @@ export const packages = [
   { id: 'p3', label: 'PACKAGE 03', reels: 15, price: '₹17,999', body: 'Maximum monthly reel volume for consistent visibility.' },
 ] as const
 
-export type PackageId = (typeof packages)[number]['id']
 
 export const packageNote = 'Editing quality is the same across all three packages. Packages differ only in the number of reels included.'
 
@@ -167,6 +166,120 @@ export const terms = [
     ],
   },
 ] as const
+
+/* ───────────── PERFORMANCE MARKETING ───────────── */
+
+export const performancePackages = [
+  {
+    id: 'pf1',
+    label: 'PACKAGE 01',
+    name: 'STARTER GROWTH',
+    price: '₹40,000',
+    features: ['8 Promotional Reels', 'Social Media Management', 'Meta Ads Management', 'Google Ads Management', 'Content Strategy', '2 Business Visits / Month', 'Campaign Optimization & Reporting'],
+  },
+  {
+    id: 'pf2',
+    label: 'PACKAGE 02',
+    name: 'BUSINESS GROWTH',
+    price: '₹60,000',
+    features: ['15 Promotional Reels', 'Social Media Management', 'Meta Ads Management', 'Google Ads Management', 'Advanced Content Strategy', '2 Business Visits / Month', 'Campaign Optimization & Reporting'],
+  },
+  {
+    id: 'pf3',
+    label: 'PACKAGE 03',
+    name: 'ULTIMATE DOMINATION',
+    price: '₹1,50,000',
+    features: ['30 Promotional Reels', 'Social Media Management', 'Meta Ads Management', 'Google Ads Management', 'Advanced Content Strategy', '2 Business Visits / Month', 'Campaign Optimization & Reporting'],
+  },
+] as const
+
+export const performancePromise = ['CONFIRM LEADS EVERY MONTH', 'CONFIRM FAME IN WHOLE CITY']
+
+export const performanceTerms = [
+  '50% advance payment is mandatory.',
+  'Remaining 50% payment after completion of half the videos.',
+  'Advertising budget (Meta & Google Ads spend) is separate from package fees.',
+  'Client must provide necessary account access and cooperation.',
+  'If a client postpones a scheduled shoot, one reel will be deducted.',
+  'Additional services and requirements will be charged separately.',
+  'For restaurant clients, model meals and food bills will be paid by the client.',
+  'All campaigns are subject to platform policies and market conditions.',
+]
+
+/* ───────────── VIDEO EDITING (same prices as the Digital Gonard site) ───────────── */
+
+export const editingPackages = [
+  {
+    id: 'e1',
+    label: 'VIDEO EDITING',
+    name: 'WITH DELWii WATERMARK',
+    price: '₹500',
+    period: '/ VIDEO',
+    features: ['Best professional editing', 'AI clips & B-rolls', 'Motion graphics & animations', 'SFX, music & captions', 'Delwii watermark in the corner'],
+  },
+  {
+    id: 'e2',
+    label: 'VIDEO EDITING',
+    name: 'NO WATERMARK',
+    price: '₹700',
+    period: '/ VIDEO',
+    features: ['Best professional editing', 'AI clips & B-rolls', 'Motion graphics & animations', 'SFX, music & captions', 'No watermark'],
+  },
+] as const
+
+export const editingBadge = 'DELIVERED IN 15 HOURS'
+export const editingNote = "15-hour delivery guaranteed on every edit — if we are late, you don't pay."
+
+export const planGroups = [
+  { id: 'digital', label: 'DIGITAL MARKETING', short: 'Digital' },
+  { id: 'performance', label: 'PERFORMANCE MARKETING', short: 'Performance' },
+  { id: 'editing', label: 'VIDEO EDITING', short: 'Editing' },
+] as const
+export type PlanGroupId = (typeof planGroups)[number]['id']
+
+export type PackageId = (typeof packages)[number]['id'] | (typeof performancePackages)[number]['id'] | (typeof editingPackages)[number]['id']
+
+/** Human-readable summary of any package, for the summary bar and the enquiry message. */
+export function describePackage(id: PackageId | null) {
+  if (!id) return null
+  const d = packages.find((p) => p.id === id)
+  if (d) return { group: 'digital' as PlanGroupId, title: `${d.label} · ${d.reels} premium reels`, price: `${d.price} / month` }
+  const p = performancePackages.find((x) => x.id === id)
+  if (p) return { group: 'performance' as PlanGroupId, title: `${p.name}`, price: `${p.price} / month` }
+  const e = editingPackages.find((x) => x.id === id)
+  if (e) return { group: 'editing' as PlanGroupId, title: `Video editing · ${e.name.toLowerCase()}`, price: `${e.price} / video` }
+  return null
+}
+
+/* ───────────── HOW IT WORKS (each step plays a short clip of the 3D film) ───────────── */
+
+export const howCopy = {
+  eyebrow: 'How it works',
+  heading: 'FROM A BUSINESS TO A BRAND.',
+  support: 'Ten steps. One process. Watch each one as you read it.',
+}
+
+/** `clip` = [start, end] of the 3D film for this step. */
+export const howSteps = [
+  { title: 'Understand the business', body: 'We visit, listen and learn what you sell, who buys it and what you want to grow.', clip: [0.0, 0.095] },
+  { title: 'Build the digital identity', body: 'A clean, professional profile: logo, bio, contact and a consistent look.', clip: [0.105, 0.19] },
+  { title: 'Research the market', body: 'Competitors, audience behaviour, content opportunities and your positioning.', clip: [0.235, 0.3] },
+  { title: 'Plan the strategy', body: 'Content ideas and a monthly calendar built around your goals.', clip: [0.32, 0.395] },
+  { title: 'Write the scripts', body: 'Every reel gets a hook, a story and a clear call to action.', clip: [0.405, 0.49] },
+  { title: 'Shoot professionally', body: 'Camera, lighting and direction on location — your business at its best.', clip: [0.5, 0.595] },
+  { title: 'Edit premium reels', body: 'Tight cuts, colour grading, sound design and captions in 9:16.', clip: [0.61, 0.69] },
+  { title: 'Publish on schedule', body: 'Uploads, captions and timing handled by our team.', clip: [0.7, 0.79] },
+  { title: 'Track and optimise', body: 'Reach, engagement, shares, watch time and audience response — reviewed every month.', clip: [0.8, 0.875] },
+  { title: 'Grow into a brand', body: 'A recognisable name with a real digital presence. That’s the DELWii process.', clip: [0.88, 0.97] },
+] as const
+
+/* ───────────── INDUSTRIES (3D tools per business type) ───────────── */
+
+export const industriesCopy = {
+  eyebrow: 'Who we work with',
+  heading: 'BUILT FOR YOUR BUSINESS.',
+  support: 'Pick your business — we plan content around how your customers actually buy.',
+}
 
 export const finalCta = {
   lines: ['YOUR BUSINESS HAS POTENTIAL.', "LET'S TURN IT INTO GROWTH."],

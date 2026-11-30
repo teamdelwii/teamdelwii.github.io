@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useMemo, useRef } from 'react'
 import { clamp, range, rng } from '@/lib/math'
-import { gsap, motion, progress } from '@/lib/scroll'
+import { gsap, motion } from '@/lib/scroll'
 
 /**
  * The cinematic growth graph behind the opening. A fixed SVG layer whose line
@@ -78,15 +78,15 @@ export function GrowthGraph() {
 
     let last = -1
     const render = () => {
-      const op = progress.opening ?? 0
-      const enter = range(progress.map ?? 0, 0, 0.09)
-      const gp = clamp(0.2 * intro.v + 0.8 * op)
+      const op = clamp(window.scrollY / Math.max(1, window.innerHeight))
+      const enter = range(op, 0.45, 1.05)
+      const gp = clamp(0.62 * intro.v + 0.38 * op)
       const key = gp * 10000 + enter * 7 + (motion.mobile ? 0.5 : 0)
       if (key === last) return
       last = key
 
       if (root.current) {
-        root.current.style.opacity = String(clamp(1 - enter * 1.15))
+        root.current.style.opacity = String(0.5 * clamp(1 - enter * 1.15))
         root.current.style.visibility = enter >= 1 ? 'hidden' : 'visible'
       }
       path.style.strokeDashoffset = String(L * (1 - gp))
@@ -102,7 +102,7 @@ export function GrowthGraph() {
       // camera: slow pan keeps the head in frame; on map entry, dive into the head
       const panX = -gp * 150
       const panY = gp * 95
-      const s = 1 + gp * 0.06 + enter * enter * 2.6
+      const s = 1 + gp * 0.06 + enter * enter * 1.2
       const ox = hp.x
       const oy = hp.y
       cam.current?.setAttribute(

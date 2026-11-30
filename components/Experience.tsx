@@ -1,22 +1,18 @@
 'use client'
-import dynamic from 'next/dynamic'
 import { useEffect } from 'react'
 import { SelectionProvider } from '@/lib/selection'
 import { ScrollTrigger, startScroll } from '@/lib/scroll'
 import { GrowthGraph } from './GrowthGraph'
 import { Nav } from './Nav'
-import { Opening } from './sections/Opening'
-import { Process } from './sections/Process'
+import { Hero } from './sections/Hero'
+import { HowItWorks } from './sections/HowItWorks'
+import { Industries } from './sections/Industries'
 import { Services } from './sections/Services'
 import { Approach } from './sections/Approach'
 import { Pricing } from './sections/Pricing'
 import { FinalCta } from './sections/FinalCta'
 import { Finale } from './sections/Finale'
 import { EnquiryModal } from './EnquiryModal'
-
-// Heavy WebGL sections load on the client only, in their own chunks.
-const MapSection = dynamic(() => import('./sections/MapSection'), { ssr: false, loading: () => <div style={{ height: '700svh' }} /> })
-const Transformation = dynamic(() => import('./sections/Transformation'), { ssr: false, loading: () => <div style={{ height: '1300svh' }} /> })
 
 export function Experience() {
   useEffect(() => {
@@ -37,10 +33,9 @@ export function Experience() {
       <GrowthGraph />
       <Nav />
       <main className="relative z-[2]">
-        <Opening />
-        <MapSection />
-        <Process />
-        <Transformation />
+        <Hero />
+        <HowItWorks />
+        <Industries />
         <Services />
         <Approach />
         <Pricing />

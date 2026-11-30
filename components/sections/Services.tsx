@@ -94,13 +94,13 @@ export function Services() {
   )
 
   return (
-    <section ref={el} id="services" aria-label="What we do" className="relative bg-black px-6 py-32 md:px-16 md:py-44 lg:px-24">
+    <section ref={el} id="services" aria-label="What we do" className="relative bg-black px-6 py-20 md:px-12 lg:px-20 lg:py-28">
       <div className="mx-auto grid max-w-[1400px] gap-16 lg:grid-cols-[1.25fr_1fr] lg:gap-24">
         <div>
           <h2 className="sv-h rv display text-[clamp(44px,7vw,104px)]">
             WHAT WE <span className="text-gold">DO.</span>
           </h2>
-          <ul className="mt-16 border-t border-line">
+          <ul className="mt-10 border-t border-line">
             {services.map((s, i) => {
               const on = i === active
               return (
@@ -111,7 +111,7 @@ export function Services() {
                     onFocus={() => setActive(i)}
                     onClick={() => setActive(i)}
                     aria-expanded={on}
-                    className="group flex w-full items-baseline gap-6 py-6 text-left md:py-8"
+                    className="group flex w-full items-baseline gap-6 py-5 text-left md:py-6"
                   >
                     <span className={`w-8 shrink-0 font-display text-[11px] tracking-[0.2em] transition-colors ${on ? 'text-gold' : 'text-white/30'}`}>{String(i + 1).padStart(2, '0')}</span>
                     <span className="flex-1">

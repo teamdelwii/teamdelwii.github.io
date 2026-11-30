@@ -130,6 +130,11 @@ body {
   }
 }
 
+/* Form fields show focus with their gold underline instead of an outline box. */
+.field:focus-visible {
+  outline: none;
+}
+
 /* Map markers (MapLibre HTML markers). */
 .gmark {
   display: flex;

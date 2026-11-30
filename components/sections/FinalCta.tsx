@@ -26,13 +26,13 @@ export function FinalCta() {
     { scope: el },
   )
   return (
-    <section ref={el} id="contact" aria-label="Start a project" className="relative flex min-h-[100svh] items-center justify-center bg-black px-6 py-32 text-center">
+    <section ref={el} id="contact" aria-label="Start a project" className="relative flex items-center justify-center bg-black px-6 py-24 text-center lg:py-32">
       <div>
         <h2 className="display text-[clamp(32px,6vw,92px)]">
           <span className="fc-l rv block">{finalCta.lines[0]}</span>
           <span className="fc-l rv block text-gold">{finalCta.lines[1]}</span>
         </h2>
-        <button type="button" onClick={openEnquiry} className="fc-b rv btn-line mt-16">
+        <button type="button" onClick={openEnquiry} className="fc-b rv btn-line mt-12">
           {finalCta.button}
         </button>
       </div>

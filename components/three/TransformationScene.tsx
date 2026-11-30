@@ -4,7 +4,8 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { clamp, damp, rng } from '@/lib/math'
-import { motion, progress } from '@/lib/scroll'
+import { motion } from '@/lib/scroll'
+import { film } from './film'
 import * as tx from './textures'
 
 /**
@@ -83,8 +84,8 @@ function CameraRig() {
     camera.updateProjectionMatrix()
   }, [camera, portrait])
   useFrame((_, dt) => {
-    const target = progress.transform ?? 0
-    T.p = motion.reduced || dt < 0.002 ? target : damp(T.p, target, 5, Math.min(dt, 0.05))
+    const target = film.p
+    T.p = motion.reduced || dt < 0.002 ? target : damp(T.p, target, 3.2, Math.min(dt, 0.05))
     T.time += motion.reduced ? 0 : dt
     spline(T.p, 'pos', pos)
     spline(T.p, 'look', look)

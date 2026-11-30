@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
-import { gsap, progress } from '@/lib/scroll'
+import { gsap } from '@/lib/scroll'
 import { useSelection } from '@/lib/selection'
 import { Logo } from './ui/Logo'
 
@@ -15,8 +15,7 @@ export function Nav() {
   useEffect(() => {
     let shown = false
     const tick = () => {
-      const cinema = document.documentElement.dataset.cinema === 'true'
-      const want = (progress.opening ?? 0) > 0.35 && !cinema && (progress.finale ?? 0) <= 0
+      const want = window.scrollY > window.innerHeight * 0.7
       if (want === shown || !ref.current) return
       shown = want
       ref.current.dataset.on = String(want)
