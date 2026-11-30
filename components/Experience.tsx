@@ -2,7 +2,6 @@
 import { useEffect } from 'react'
 import { SelectionProvider } from '@/lib/selection'
 import { ScrollTrigger, startScroll } from '@/lib/scroll'
-import { GrowthGraph } from './GrowthGraph'
 import { Nav } from './Nav'
 import { Hero } from './sections/Hero'
 import { HowItWorks } from './sections/HowItWorks'
@@ -30,7 +29,6 @@ export function Experience() {
 
   return (
     <SelectionProvider>
-      <GrowthGraph />
       <Nav />
       <main className="relative z-[2]">
         <Hero />

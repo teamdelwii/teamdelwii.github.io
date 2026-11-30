@@ -52,6 +52,13 @@ body {
 .motion .rv {
   opacity: 0;
 }
+/* Landing reveal: wordmark waits below its line, dots wait above. */
+.motion .hr-rise {
+  transform: translateY(105%);
+}
+.motion .hr-dot {
+  opacity: 0;
+}
 
 @layer components {
   .eyebrow {
