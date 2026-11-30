@@ -15,7 +15,7 @@ export function Nav() {
   useEffect(() => {
     let shown = false
     const tick = () => {
-      const want = window.scrollY > window.innerHeight * 0.7
+      const want = window.scrollY > window.innerHeight * 1.05
       if (want === shown || !ref.current) return
       shown = want
       ref.current.dataset.on = String(want)

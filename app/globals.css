@@ -54,7 +54,7 @@ body {
 }
 /* Landing reveal: wordmark waits below its line, dots wait above. */
 .motion .hr-rise {
-  transform: translateY(105%);
+  transform: translateY(160%);
 }
 .motion .hr-dot {
   opacity: 0;
