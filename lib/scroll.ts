@@ -3,6 +3,8 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
+// phones: don't re-measure every time the address bar shows/hides (prevents jumps)
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 /**
  * One smooth-scroll clock for the whole site: Lenis is driven from GSAP's

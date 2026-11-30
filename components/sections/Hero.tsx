@@ -23,27 +23,30 @@ export function Hero() {
   const el = useRef<HTMLElement>(null)
   const { openEnquiry } = useSelection()
   const [running, setRunning] = useState(true)
+  // 3D unavailable (no WebGL / context lost) → light CSS skyline instead
+  const [no3d, setNo3d] = useState(false)
 
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setRunning(e.isIntersecting))
     io.observe(el.current!)
+    try {
+      const c = document.createElement('canvas')
+      if (!(c.getContext('webgl2') || c.getContext('webgl'))) setNo3d(true)
+    } catch {
+      setNo3d(true)
+    }
     return () => io.disconnect()
   }, [])
 
   useGSAP(
     () => {
       const root = el.current!
-      if (motion.reduced) {
-        heroState.p = 1
-        gsap.set(root.querySelectorAll('.rv'), { opacity: 1 })
-        gsap.set('.hr-rise', { y: 0, yPercent: 0 })
-        gsap.set('.hr-dot', { opacity: 1, y: 0 })
-        gsap.set('.hr-before', { opacity: 0 })
-        return
+      // The growth story is driven by the visitor's own scroll, so it runs on every
+      // device — including phones with "reduce / remove animations" switched on.
+      if (!motion.reduced) {
+        gsap.fromTo('.hr-scene', { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.out', delay: 0.2 })
+        gsap.fromTo('.hr-before > *', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.1, stagger: 0.15, ease: 'power3.out', delay: 0.8 })
       }
-      // on load: the village fades up out of black
-      gsap.fromTo('.hr-scene', { opacity: 0 }, { opacity: 1, duration: 1.6, ease: 'power2.out', delay: 0.2 })
-      gsap.fromTo('.hr-before > *', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.1, stagger: 0.15, ease: 'power3.out', delay: 0.8 })
 
       gsap.set('.hr-rise', { y: 0, yPercent: 160 })
       gsap.set('.hr-dot', { opacity: 0, y: -70 })
@@ -58,9 +61,11 @@ export function Hero() {
           scrub: 1.2,
           onUpdate: (self) => {
             heroState.p = clamp(self.progress / 0.58)
+            root.style.setProperty('--grow', heroState.p.toFixed(3))
           },
           onRefresh: (self) => {
             heroState.p = clamp(self.progress / 0.58)
+            root.style.setProperty('--grow', heroState.p.toFixed(3))
           },
         },
       })
@@ -83,19 +88,19 @@ export function Hero() {
   )
 
   return (
-    <section ref={el} id="about" aria-label="DELWii" className="relative h-[280svh] bg-black [html.rm_&]:h-auto">
-      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden px-6 md:px-12 lg:px-20">
+    <section ref={el} id="about" aria-label="DELWii" className="hero-track relative bg-black">
+      <div className="hero-pin sticky top-0 flex flex-col overflow-hidden px-6 md:px-12 lg:px-20">
         {/* 3D village → city */}
         <div className="hr-scene absolute inset-0" aria-hidden>
-          <HeroScene running={running} />
+          {no3d ? <CssCity /> : <HeroScene running={running} onFail={() => setNo3d(true)} />}
         </div>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_36%_at_50%_45%,rgba(0,0,0,.7),rgba(0,0,0,.2)_60%,transparent)]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-black" />
         {/* deepens behind the mark once it arrives, so the city never fights the text */}
-        <div className="hr-shade pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_42%_34%_at_50%_47%,rgba(0,0,0,.92),rgba(0,0,0,.55)_55%,rgba(0,0,0,.1))] opacity-0 [html.rm_&]:opacity-100" />
+        <div className="hr-shade pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_42%_34%_at_50%_47%,rgba(0,0,0,.92),rgba(0,0,0,.55)_55%,rgba(0,0,0,.1))] opacity-0" />
 
         {/* village caption */}
-        <div className="hr-before pointer-events-none absolute inset-x-0 top-[16%] z-30 text-center [html.rm_&]:hidden">
+        <div className="hr-before pointer-events-none absolute inset-x-0 top-[16%] z-30 text-center">
           <p className="font-display text-[10px] font-semibold tracking-[0.4em] text-gold">GONDA</p>
           <p className="display mt-4 text-[clamp(28px,4.4vw,60px)]">Every brand starts small.</p>
           <p className="mt-10 font-display text-[10px] font-semibold tracking-[0.36em] text-white/50">SCROLL TO GROW ↓</p>
@@ -161,5 +166,23 @@ export function Hero() {
         </div>
       </div>
     </section>
+  )
+}
+
+/** Fallback when 3D isn't available: a CSS skyline that grows with scroll (--grow 0..1). */
+function CssCity() {
+  const bars = [0.35, 0.55, 0.42, 0.8, 0.62, 1, 0.74, 0.9, 0.5, 0.68, 0.4, 0.58]
+  return (
+    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_90%,#1a140a,#000_65%)]">
+      <div className="absolute inset-x-0 bottom-0 flex h-[55%] items-end justify-center gap-[2vw] px-[4vw]">
+        {bars.map((h, i) => (
+          <span
+            key={i}
+            className="block flex-1 origin-bottom border-t border-gold/60 bg-[repeating-linear-gradient(180deg,#0b0b0c_0_10px,#3a2f19_10px_13px)]"
+            style={{ height: `${h * 100}%`, transform: `scaleY(calc(0.08 + var(--grow, 0) * 0.92))`, transition: 'transform .4s ease-out' }}
+          />
+        ))}
+      </div>
+    </div>
   )
 }

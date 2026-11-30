@@ -255,31 +255,41 @@ function Sky() {
   return null
 }
 
-export default function HeroScene({ running }: { running: boolean }) {
+export default function HeroScene({ running, onFail }: { running: boolean; onFail?: () => void }) {
   const small = typeof window !== 'undefined' && window.innerWidth < 768
+  const lowPower = small || motion.tier === 'low'
   return (
     <Canvas
-      dpr={[1, small ? 1.3 : 1.6]}
+      dpr={[1, lowPower ? 1.25 : 1.6]}
       frameloop={running ? 'always' : 'never'}
       camera={{ position: [-3, 6.5, 8.5], fov: small ? 62 : 42 }}
-      gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
+      gl={{ antialias: !lowPower, alpha: false, powerPreference: lowPower ? 'default' : 'high-performance', failIfMajorPerformanceCaveat: false }}
       onCreated={({ gl, scene }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping
         gl.toneMappingExposure = 0.85
         scene.fog = new THREE.Fog('#000000', 8, 22)
+        gl.domElement.addEventListener('webglcontextlost', (e) => {
+          e.preventDefault()
+          onFail?.()
+        })
       }}
     >
       <color attach="background" args={['#000000']} />
-      <Environment resolution={64} frames={1}>
-        <Lightformer form="rect" intensity={0.3} color="#ffffff" position={[0, 8, 0]} rotation-x={Math.PI / 2} scale={[20, 20, 1]} />
-        <Lightformer form="rect" intensity={1.4} color="#D6AD3D" position={[12, 2, -6]} rotation-y={-Math.PI / 2} scale={[5, 8, 1]} />
-      </Environment>
-      <ambientLight intensity={0.16} color="#ffe7c2" />
+      {lowPower ? (
+        // phones: cheap hemisphere light instead of an environment map
+        <hemisphereLight args={['#8a6a40', '#120d07', 2.2]} />
+      ) : (
+        <Environment resolution={64} frames={1}>
+          <Lightformer form="rect" intensity={0.3} color="#ffffff" position={[0, 8, 0]} rotation-x={Math.PI / 2} scale={[20, 20, 1]} />
+          <Lightformer form="rect" intensity={1.4} color="#D6AD3D" position={[12, 2, -6]} rotation-y={-Math.PI / 2} scale={[5, 8, 1]} />
+        </Environment>
+      )}
+      <ambientLight intensity={lowPower ? 0.7 : 0.16} color="#ffe7c2" />
       <directionalLight position={[-6, 10, 4]} intensity={0.45} color="#ffe2b0" />
       <pointLight position={[0, 6, 0]} intensity={12} color="#D6AD3D" distance={20} />
       <Rig />
       <Sky />
-      <Town cols={small ? 14 : 22} rows={small ? 14 : 18} />
+      <Town cols={small ? 12 : 22} rows={small ? 12 : 18} />
     </Canvas>
   )
 }

@@ -44,6 +44,7 @@ body {
 .pin {
   position: sticky;
   top: 0;
+  height: 100vh;
   height: 100svh;
   overflow: hidden;
 }
@@ -53,11 +54,22 @@ body {
   opacity: 0;
 }
 /* Landing reveal: wordmark waits below its line, dots wait above. */
-.motion .hr-rise {
+.motion .hr-rise,
+.rm .hr-rise {
   transform: translateY(160%);
 }
-.motion .hr-dot {
+.motion .hr-dot,
+.rm .hr-dot {
   opacity: 0;
+}
+/* Landing pin — vh fallback first for older phone browsers without svh support. */
+.hero-track {
+  height: 280vh;
+  height: 280svh;
+}
+.hero-pin {
+  height: 100vh;
+  height: 100svh;
 }
 
 @layer components {
